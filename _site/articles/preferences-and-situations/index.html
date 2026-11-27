@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Separating Personal Preferences from Situational Effects · Alp Karaagac</title>
+  <meta name="description" content="A matched PRISM comparison tests whether situational context helps predict which reply a user prefers.">
+  <link rel="canonical" href="https://alpkaraagac.github.io/articles/preferences-and-situations/">
+  <meta property="og:title" content="Separating Personal Preferences from Situational Effects">
+  <meta property="og:description" content="A matched PRISM comparison tests whether situational context helps predict which reply a user prefers.">
+  <meta property="og:url" content="https://alpkaraagac.github.io/articles/preferences-and-situations/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/portfolio.css">
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a href="/" class="brand"><span class="monogram" aria-hidden="true">ak<span>.</span></span>Alp Karaagac</a>
+    <nav aria-label="Main navigation">
+      <a href="/research/">Research</a>
+      <a href="/projects/">Projects</a>
+      <a href="/about/">About</a>
+      <a href="/assets/files/Alp-Karaagac-Resume.pdf" class="cv-link" aria-label="CV (PDF)">CV<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a>
+    </nav>
+  </div></header>
+  <main id="main-content" class="wrap">
+
+<div class="article-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/research/">Research</a><span>/</span><a href="/research/#thesis">LLM Personalization</a></nav>
+  <p class="eyebrow"><span class="status-dot thesis"></span>Master's thesis</p>
+  <h1>Separating Personal Preferences from Situational Effects</h1><p class="article-topics">LLM evaluation · Human feedback · Statistics</p>
+</div>
+<div class="article-grid">
+  <article class="prose"><p>Imagine asking an AI assistant for help writing an email. For a job application you might want a polished, formal response. For a message to a colleague you might want something short and direct. What should the assistant remember about you after either interaction?</p>
+
+<p>In my master’s thesis, I examine several sources of variation in human feedback. People can share a preference for particular response characteristics, and individuals can differ in how strongly they value those characteristics. The same characteristic can also matter more in one situation than in another.</p>
+
+<h2 id="holding-the-comparison-fixed">Holding the comparison fixed</h2>
+
+<p>Using PRISM, I compared a predictor based on reply length and newline rate with one that also lets those features interact with characteristics of the situation. Situation labels describe the prompt under a coding rubric. The participant’s own experience of that situation remains unobserved.</p>
+
+<p>Both models ranked replies on the same 36,708 non-tied pairs using the same five user folds. That design let me change the information available to the predictor while holding the evaluation examples fixed.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Evidence supplied to the pairwise model</th>
+      <th style="text-align: right">Accuracy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Response features</td>
+      <td style="text-align: right">61.856%</td>
+    </tr>
+    <tr>
+      <td>Response features and situation interactions</td>
+      <td style="text-align: right">62.000%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The gain was approximately <strong>0.14 percentage points</strong>. The paired 97.5% uncertainty interval ranged from −0.071 to +0.350 points. On these data I could not establish a clear predictive benefit.</p>
+
+<h2 id="what-a-dataset-needs-to-distinguish">What a dataset needs to distinguish</h2>
+
+<p>To separate a person’s recurring preferences from their circumstances, I need repeated observations of that person across situations. Shared tasks or response pairs help me compare people who encountered similar material. Without those comparisons, a tendency to ask for technical explanations can easily look like a stable preference for long answers.</p>
+
+<p>This is the dataset-design question behind my thesis. Which differences can the observations actually distinguish, and which remain plausible interpretations of the same behaviour?</p>
+
+<p><a href="https://github.com/AlpKaraagac/personalization-thesis-msc/blob/main/notebooks/02_prism.ipynb">Inspect the PRISM situation comparison</a></p>
+</article>
+  <aside>
+    <h2>Project</h2><p class="aside-project">LLM Personalization</p><p>Testing what a user's past choices tell us about the next response they will prefer.</p>
+    
+    <h2>Resources</h2><ul class="resources"><li><a href="https://github.com/AlpKaraagac/personalization-thesis-msc">Code, experiments and results <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a></li></ul>
+
+    <h2>In this project</h2><ul class="resources"><li><a href="/articles/personalizing-llms/">Do We Actually Know How to Personalize LLMs? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+</a></li></ul>
+  </aside>
+</div>
+</main>
+  <footer class="wrap"><a class="footer-name" href="/">Alp Karaagac</a><div><a href="mailto:alp.karaagac@tum.de">Email</a><a href="https://github.com/AlpKaraagac">GitHub</a><a href="https://www.linkedin.com/in/alp-karaagac-aaa383236">LinkedIn</a></div></footer>
+</body>
+</html>

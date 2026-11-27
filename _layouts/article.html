@@ -1,0 +1,20 @@
+---
+layout: portfolio
+---
+{% assign project = site.data.projects | where: 'id', page.project | first %}
+{% assign section_url = project.section | downcase | prepend: '/' | append: '/' %}
+<div class="article-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="{{ section_url | relative_url }}">{{ project.section }}</a><span>/</span><a href="{{ section_url | append: '#' | append: project.id | relative_url }}">{{ project.name }}</a></nav>
+  <p class="eyebrow"><span class="status-dot {{ project.id }}"></span>{{ project.status }}</p>
+  <h1>{{ page.title | escape }}</h1><p class="article-topics">{{ project.topics }}</p>
+</div>
+<div class="article-grid">
+  <article class="prose">{{ content }}</article>
+  <aside>
+    <h2>Project</h2><p class="aside-project">{{ project.name }}</p><p>{{ project.summary }}</p>
+    {% if project.credits %}<h2>Collaboration</h2><p>{{ project.credits }}</p>{% endif %}
+    {% if project.links %}<h2>Resources</h2><ul class="resources">{% for link in project.links %}<li><a href="{{ link.url }}">{{ link.label }} {% include icon.html name='external' %}</a></li>{% endfor %}</ul>{% endif %}
+{% assign siblings = site.articles | where: 'project', page.project | sort: 'order' %}{% if siblings.size > 1 %}
+    <h2>In this project</h2><ul class="resources">{% for other in siblings %}{% if other.url != page.url %}<li><a href="{{ other.url | relative_url }}">{{ other.title }} {% include icon.html name='arrow' %}</a></li>{% endif %}{% endfor %}</ul>{% endif %}
+  </aside>
+</div>

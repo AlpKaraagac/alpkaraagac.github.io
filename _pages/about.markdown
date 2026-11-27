@@ -1,50 +1,24 @@
 ---
-layout: single
-title: "About Me"
+layout: portfolio
+title: About
 permalink: /about/
-author_profile: true
+summary: Alp Karaagac studies informatics at the Technical University of Munich and works on LLM personalization, evaluation and computational psychology.
 ---
+<div class="about-grid">
+<div class="about-copy" markdown="1">
 
-## 👋 Hey, I’m Alp Karaagac
+# About me
 
-I’m a **Turkish computer science student** currently pursuing my **Master’s in Informatics** at the **Technical University of Munich (TUM)**, where I also completed my Bachelor’s. My academic path has been shaped by a strong interest in the **theoretical underpinnings** of machine learning, deep learning, and more recently, **natural language processing (NLP)**. 
+I'm Alp Karaagac, a master's student in Informatics at the Technical University of Munich, where I also completed my bachelor's degree. I study how to represent what people want and how to tell whether an AI system has learned anything useful about them.
 
-I’m passionate about understanding how intelligence can be built from the ground up — both from a **mathematical** and a **practical** perspective. My studies and side projects often explore that space where clean theory meets real-world application.
+In my [master's thesis]({{ '/articles/personalizing-llms/' | relative_url }}), I use human-feedback datasets to test whether people's earlier choices help predict their later preferences. That work led me to [dataset auditing]({{ '/articles/personalization-data/' | relative_url }}). Which questions can we answer with the interactions we already record, and where would collecting different feedback help?
 
----
+I also build tools for studying decisions as they unfold. These range from a football perception model that estimates what information a player has before a pass to simulations that expose the internal state of a motivational model. My bachelor's thesis on learning to optimize gave me an earlier perspective on how to compare learned systems against simpler alternatives.
 
-## 💡 What Drives Me
+Outside of research, I play piano, go bouldering and practice karate.
 
-I’m deeply motivated by the challenge of making things more efficient — whether that’s a system, a workflow, or even myself. Just like the tools I build, I’m constantly looking for ways to **optimize my routines, refine my thinking**, and pursue goals more effectively. 
+[Get in touch](mailto:{{ site.email }}) · [Download my CV (PDF)]({{ '/assets/files/Alp-Karaagac-Resume.pdf' | relative_url }})
 
-I care about **success**, not as a destination, but as a process of **continuous iteration and improvement**. That’s what fuels my work in automation and applied AI — building solutions that simplify the mundane, reduce friction, and allow for more focus on what truly matters.
-
----
-
-## 🧠 Projects & Research
-
-I’ve worked on a variety of research and engineering projects with a focus on automation, finance, and optimization. Some of the highlights include:
-
-- **Bachelor’s Thesis**: *Learning to Optimize* — a deep dive into using machine learning to enhance optimization strategies through theoretical modeling.
-- **Smart Heat Pump Control**: Collaborated on a real-world energy systems project applying predictive control to optimize heating in residential settings.
-- **Reinforcement Learning Trading Bot**: Built a prototype RL agent for financial trading using market simulation environments and reward shaping.
-- **NLP for Financial News**: Developed a pipeline for extracting and analyzing sentiment and trends from financial headlines and articles, enabling better decision support in finance-focused workflows.
-
----
-
-## 🛠 Tools & Skills
-
-- **Languages & Libraries**: Python, PyTorch, Keras, Scikit-learn  
-- **Concepts**: OOP, Machine Learning Theory, NLP, Reinforcement Learning  
-- **Tools**: Jupyter, Git, LaTeX, Pandas, NumPy  
-- **Workflow**: Research, Experimentation, Prototyping, Iteration
-
----
-
-## 🎹 Outside Work
-
-When I’m not coding or studying, I spend time on activities that challenge me in different ways. I’ve been playing the **piano** for years and enjoy exploring both classical and improvisational styles. I’m also into **bouldering** and practice **karate** — both of which keep me active, focused, and grounded.
-
----
-
-Feel free to check out my [latest blog posts](/year-archive/), explore my [GitHub](https://github.com/alpkaraagac), or [connect with me](mailto:alp.karaagac@tum.de).
+</div>
+<figure><img src="{{ '/assets/images/default/bio-photo.jpg' | relative_url }}" alt="Alp Karaagac" width="919" height="852"></figure>
+</div>

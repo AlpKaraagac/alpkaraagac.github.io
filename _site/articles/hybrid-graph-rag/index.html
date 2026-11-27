@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Combining Graph-Based and Semantic Retrieval in RAG Systems · Alp Karaagac</title>
+  <meta name="description" content="An exploratory comparison of semantic search, graph restriction, routed retrieval and a simple hybrid on STaRK.">
+  <link rel="canonical" href="https://alpkaraagac.github.io/articles/hybrid-graph-rag/">
+  <meta property="og:title" content="Combining Graph-Based and Semantic Retrieval in RAG Systems">
+  <meta property="og:description" content="An exploratory comparison of semantic search, graph restriction, routed retrieval and a simple hybrid on STaRK.">
+  <meta property="og:url" content="https://alpkaraagac.github.io/articles/hybrid-graph-rag/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/portfolio.css">
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a href="/" class="brand"><span class="monogram" aria-hidden="true">ak<span>.</span></span>Alp Karaagac</a>
+    <nav aria-label="Main navigation">
+      <a href="/research/">Research</a>
+      <a href="/projects/">Projects</a>
+      <a href="/about/">About</a>
+      <a href="/assets/files/Alp-Karaagac-Resume.pdf" class="cv-link" aria-label="CV (PDF)">CV<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a>
+    </nav>
+  </div></header>
+  <main id="main-content" class="wrap">
+
+<div class="article-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span>/</span><a href="/projects/#retrieval">Hybrid Graph RAG</a></nav>
+  <p class="eyebrow"><span class="status-dot retrieval"></span>Exploratory study</p>
+  <h1>Combining Graph-Based and Semantic Retrieval in RAG Systems</h1><p class="article-topics">Information retrieval · Knowledge graphs · RAG evaluation</p>
+</div>
+<div class="article-grid">
+  <article class="prose"><p>A query can describe an entity in familiar language while also imposing a relationship constraint. Text similarity can help find entities with relevant descriptions. A knowledge graph can help establish which ones have the required relationship. I wanted to examine when combining those signals justifies the extra complexity.</p>
+
+<p>Using the STaRK benchmark, I implemented a small-scale comparison of four retrieval approaches.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Approach</th>
+      <th>How candidates are selected</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Text-only search</td>
+      <td>Rank by vector similarity.</td>
+    </tr>
+    <tr>
+      <td>Graph restriction and reranking</td>
+      <td>Restrict the candidates using the graph, then rank them by semantic similarity.</td>
+    </tr>
+    <tr>
+      <td>HybGRAG-inspired routing</td>
+      <td>Route the query and use a critique mechanism to examine the retrieval decision.</td>
+    </tr>
+    <tr>
+      <td>Simple hybrid</td>
+      <td>Combine graph-based and semantic retrieval directly.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="inspecting-individual-queries">Inspecting individual queries</h2>
+
+<p>The framework records query traces and evaluates mean reciprocal rank, hit rates and recall. The metrics answer different questions. A system may retrieve a relevant entity somewhere in a long candidate list while ranking it too low to help a downstream model. The trace helps me examine where the candidate entered the list and what happened during ranking.</p>
+
+<p>I treat this as an exploratory implementation inspired by hybrid retrieval research. My interest is in identifying the kinds of query for which graph structure earns its place, and the cases where simpler semantic search already does the job.</p>
+</article>
+  <aside>
+    <h2>Project</h2><p class="aside-project">Hybrid Graph RAG</p><p>Comparing four ways to combine graph structure and semantic similarity on the STaRK benchmark.</p>
+    
+    <h2>Resources</h2><ul class="resources"><li><a href="https://github.com/AlpKaraagac/MediumBlog-HybGRAG">Experimental implementation <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a></li></ul>
+
+  </aside>
+</div>
+</main>
+  <footer class="wrap"><a class="footer-name" href="/">Alp Karaagac</a><div><a href="mailto:alp.karaagac@tum.de">Email</a><a href="https://github.com/AlpKaraagac">GitHub</a><a href="https://www.linkedin.com/in/alp-karaagac-aaa383236">LinkedIn</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Building an Audit Engine for Personalized AI Systems · Alp Karaagac</title>
+  <meta name="description" content="How I map interaction records to coverage checks and an assessment of which evaluations are feasible.">
+  <link rel="canonical" href="https://alpkaraagac.github.io/articles/personalization-audit-engine/">
+  <meta property="og:title" content="Building an Audit Engine for Personalized AI Systems">
+  <meta property="og:description" content="How I map interaction records to coverage checks and an assessment of which evaluations are feasible.">
+  <meta property="og:url" content="https://alpkaraagac.github.io/articles/personalization-audit-engine/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/portfolio.css">
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a href="/" class="brand"><span class="monogram" aria-hidden="true">ak<span>.</span></span>Alp Karaagac</a>
+    <nav aria-label="Main navigation">
+      <a href="/research/">Research</a>
+      <a href="/projects/">Projects</a>
+      <a href="/about/">About</a>
+      <a href="/assets/files/Alp-Karaagac-Resume.pdf" class="cv-link" aria-label="CV (PDF)">CV<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a>
+    </nav>
+  </div></header>
+  <main id="main-content" class="wrap">
+
+<div class="article-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/research/">Research</a><span>/</span><a href="/research/#audit">Personalization Audit</a></nav>
+  <p class="eyebrow"><span class="status-dot audit"></span>Research in progress</p>
+  <h1>Building an Audit Engine for Personalized AI Systems</h1><p class="article-topics">Data engineering · Personalization · Evaluation</p>
+</div>
+<div class="article-grid">
+  <article class="prose"><p>How can a company determine whether its chatbot logs are useful for building a personalization system? I am developing a dataset-auditing engine that translates conversation and feedback records into an assessment of the experiments they support.</p>
+
+<h2 id="inside-the-audit">Inside the audit</h2>
+
+<ol>
+  <li><strong>Map the input.</strong> I map the available user, conversation, response and feedback fields to a common schema and validate the relationships.</li>
+  <li><strong>Measure coverage.</strong> The engine checks which users have repeated interactions and which responses can be linked to feedback or an outcome.</li>
+  <li><strong>Check evaluation feasibility.</strong> The report distinguishes questions about a population from questions that require evidence about the same person over time.</li>
+  <li><strong>Explain the gaps.</strong> Each assessment connects a missing observation to the research question it affects and a possible change to data collection.</li>
+</ol>
+
+<h2 id="an-example-finding">An example finding</h2>
+
+<p>Imagine a support assistant that records a rating for every session but starts each session with a new identifier. I can compare ratings across sessions. I cannot form an earlier history and a later test interaction for the same returning user. More sessions collected in the same way would leave that problem in place.</p>
+
+<p>For a study of returning users, a report could recommend a stable, consented pseudonymous identifier and an interaction timestamp. A team could then measure how many people have enough history for the intended comparison.</p>
+
+<p>The engine is an alpha under development. Its remit is data readiness. A claim about model effectiveness still requires a model, a comparator and an evaluation. I am particularly interested in assistants, support systems and educational products where the relevant outcome may emerge over several interactions.</p>
+</article>
+  <aside>
+    <h2>Project</h2><p class="aside-project">Personalization Audit</p><p>Examining whether conversation logs contain the histories, feedback and outcomes needed to evaluate personalization.</p>
+    
+    
+
+    <h2>In this project</h2><ul class="resources"><li><a href="/articles/personalization-data/">The Missing Infrastructure for AI Personalization <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+</a></li></ul>
+  </aside>
+</div>
+</main>
+  <footer class="wrap"><a class="footer-name" href="/">Alp Karaagac</a><div><a href="mailto:alp.karaagac@tum.de">Email</a><a href="https://github.com/AlpKaraagac">GitHub</a><a href="https://www.linkedin.com/in/alp-karaagac-aaa383236">LinkedIn</a></div></footer>
+</body>
+</html>

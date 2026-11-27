@@ -1,0 +1,36 @@
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow affiliation"><span aria-hidden="true"></span> M.Sc. Informatics <i>/</i> TU Munich</p>
+    <h1>Applied AI, research<br class="desktop-break"> engineering <em>&amp;<br class="desktop-break"> computational psychology.</em></h1>
+    <p class="intro">I study human behaviour and build AI systems that learn from it. My work focuses on LLM personalization, human feedback, and how to evaluate the difference they make.</p>
+    <div class="social"><a href="{{ site.author.github }}">{% include icon.html name='github' %}GitHub{% include icon.html name='external' %}</a><a href="{{ site.author.linkedin }}">{% include icon.html name='linkedin' %}LinkedIn{% include icon.html name='external' %}</a></div>
+  </div>
+  <figure class="hero-figure"><div class="head-study"><img src="{{ '/assets/images/portfolio/head-study.webp' | relative_url }}" alt="Illustrated human profile reconstructed from points and contour lines" width="868" height="950" fetchpriority="high"></div><figcaption>Human representation <span>/</span> Point-cloud study</figcaption></figure>
+</section>
+
+<section class="work-section" aria-labelledby="featured">
+  <div class="section-title"><h2 id="featured">Featured research</h2><a href="{{ '/research/' | relative_url }}">All research {% include icon.html name='arrow' %}</a></div>
+  <div class="research-grid">{% for project in site.data.projects %}{% if project.featured and project.section == 'Research' %}
+{% assign articles = site.articles | where: 'project', project.id | sort: 'order' %}
+{% assign article = articles | first %}
+    <a class="research-card" href="{{ article.url | relative_url }}">
+      <div class="research-art"><img src="{{ project.image | prepend: '/assets/images/portfolio/' | relative_url }}" alt="{{ project.image_alt }}" width="1000" height="350"></div>
+      <div class="card-body"><p class="meta"><span class="status-dot {{ project.id }}"></span>{{ project.status }} <i>/</i> {{ project.name }}</p>
+        <h3>{{ article.title }}</h3><p>{{ project.summary }}</p><span class="read">Read article {% include icon.html name='arrow' %}</span></div>
+    </a>
+  {%- endif %}{% endfor %}
+  </div>
+</section>
+
+<section class="work-section projects-section" aria-labelledby="selected">
+  <div class="section-title"><h2 id="selected">Selected engineering projects</h2><a href="{{ '/projects/' | relative_url }}">All projects {% include icon.html name='arrow' %}</a></div>
+  <div class="engineering-grid">{% for project in site.data.projects %}{% if project.featured and project.section == 'Projects' %}
+{% assign articles = site.articles | where: 'project', project.id | sort: 'order' %}{% assign article = articles | first %}
+    <a class="engineering-card" href="{{ article.url | relative_url }}">
+      {% if project.image %}<img src="{{ project.image | prepend: '/assets/images/portfolio/' | relative_url }}" alt="{{ project.image_alt }}" width="160" height="100" loading="lazy">{% endif %}
+      <div><p class="meta">{{ project.status }}</p><h3>{{ project.name }}</h3><p>{{ article.title }}</p></div>
+{% include icon.html name='arrow' %}
+    </a>
+  {%- endif %}{% endfor %}
+  </div>
+</section>

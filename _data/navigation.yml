@@ -1,9 +1,9 @@
 main:
-  - title: "Home"
-    url: /
-  - title: "About"
+  - title: Research
+    url: /research/
+  - title: Projects
+    url: /projects/
+  - title: About
     url: /about/
-  - title: "Blog"
-    url: /year-archive/
-  - title: "Resume"
+  - title: CV
     url: /assets/files/Alp-Karaagac-Resume.pdf

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Do We Actually Know How to Personalize LLMs? · Alp Karaagac</title>
+  <meta name="description" content="What 140,247 held-out pairwise comparisons tell us about learning individual preferences from human feedback.">
+  <link rel="canonical" href="https://alpkaraagac.github.io/articles/personalizing-llms/">
+  <meta property="og:title" content="Do We Actually Know How to Personalize LLMs?">
+  <meta property="og:description" content="What 140,247 held-out pairwise comparisons tell us about learning individual preferences from human feedback.">
+  <meta property="og:url" content="https://alpkaraagac.github.io/articles/personalizing-llms/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/portfolio.css">
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a href="/" class="brand"><span class="monogram" aria-hidden="true">ak<span>.</span></span>Alp Karaagac</a>
+    <nav aria-label="Main navigation">
+      <a href="/research/">Research</a>
+      <a href="/projects/">Projects</a>
+      <a href="/about/">About</a>
+      <a href="/assets/files/Alp-Karaagac-Resume.pdf" class="cv-link" aria-label="CV (PDF)">CV<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a>
+    </nav>
+  </div></header>
+  <main id="main-content" class="wrap">
+
+<div class="article-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/research/">Research</a><span>/</span><a href="/research/#thesis">LLM Personalization</a></nav>
+  <p class="eyebrow"><span class="status-dot thesis"></span>Master's thesis</p>
+  <h1>Do We Actually Know How to Personalize LLMs?</h1><p class="article-topics">LLM evaluation · Human feedback · Statistics</p>
+</div>
+<div class="article-grid">
+  <article class="prose"><p>Large language models are increasingly becoming long-term assistants. In my master’s thesis at the Technical University of Munich, I investigate whether we can learn individual preferences from human feedback. If I know which replies you chose yesterday, can I better predict the one you’ll choose today?</p>
+
+<p>My pre-registered experiments examine individual differences, situational context, response characteristics and psychological representations. I work with several human-feedback datasets, including PRISM, Community Alignment and MultiPref. Each records a different kind of decision.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Dataset</th>
+      <th>Feedback available to the analysis</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Community Alignment</td>
+      <td>A participant selects one of four replies.</td>
+    </tr>
+    <tr>
+      <td>PRISM</td>
+      <td>A participant rates replies to their own prompts.</td>
+    </tr>
+    <tr>
+      <td>MultiPref</td>
+      <td>Multiple evaluators judge the same pair of supplied replies.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="testing-a-personal-adjustment">Testing a personal adjustment</h2>
+
+<p>In Community Alignment, choosing one of four replies gives me three pairwise comparisons. The winning reply outranks each alternative. The order among those three alternatives is unknown. I kept all comparisons from one conversation together when splitting the data so that closely related choices stayed on the same side of the evaluation.</p>
+
+<p>I started with a model that assigns everyone the same weights for six response features, including length and bullet count. Then I allowed the weights to vary with a person’s history. For example, previous choices might suggest that one person is more likely than another to prefer a detailed response.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th style="text-align: right">Held-out pairwise accuracy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Shared response-feature weights</td>
+      <td style="text-align: right">64.61%</td>
+    </tr>
+    <tr>
+      <td>With personal response-feature adjustments</td>
+      <td style="text-align: right">65.28%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Across 140,247 held-out pairs, the estimated gain was <strong>0.67 percentage points</strong>. A user-level bootstrap put the 95% interval between 0.51 and 0.83 points.</p>
+
+<h2 id="what-did-the-model-learn">What did the model learn?</h2>
+
+<p>A person’s earlier choices contain information about the kinds of tasks they brought to the assistant, as well as their tastes. I also compared models that accounted for recorded answer slots and differences in the strength of a person’s choices. The additional gain from personal feature weights was smaller in that comparison.</p>
+
+<p>I care about this distinction because it changes what I would build. A memory of someone’s preference for short answers is useful only to the extent that it carries over to the next task. Establishing when it carries over is part of the evaluation.</p>
+
+<p><a href="https://github.com/AlpKaraagac/personalization-thesis-msc/blob/main/notebooks/01_community_alignment.ipynb">Inspect the saved comparisons and model definitions</a></p>
+</article>
+  <aside>
+    <h2>Project</h2><p class="aside-project">LLM Personalization</p><p>Testing what a user's past choices tell us about the next response they will prefer.</p>
+    
+    <h2>Resources</h2><ul class="resources"><li><a href="https://github.com/AlpKaraagac/personalization-thesis-msc">Code, experiments and results <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a></li></ul>
+
+    <h2>In this project</h2><ul class="resources"><li><a href="/articles/preferences-and-situations/">Separating Personal Preferences from Situational Effects <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+</a></li></ul>
+  </aside>
+</div>
+</main>
+  <footer class="wrap"><a class="footer-name" href="/">Alp Karaagac</a><div><a href="mailto:alp.karaagac@tum.de">Email</a><a href="https://github.com/AlpKaraagac">GitHub</a><a href="https://www.linkedin.com/in/alp-karaagac-aaa383236">LinkedIn</a></div></footer>
+</body>
+</html>

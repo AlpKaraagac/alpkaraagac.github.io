@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{% assign description = page.summary | default: page.description | default: site.description %}
+  <title>{% unless page.url == '/' %}{{ page.title | escape }} · {% endunless %}{{ site.title }}{% if page.url == '/' %} · Research &amp; Engineering{% endif %}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a href="{{ '/' | relative_url }}" class="brand"><span class="monogram" aria-hidden="true">ak<span>.</span></span>{{ site.title }}</a>
+    <nav aria-label="Main navigation">{% for item in site.data.navigation.main %}
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}{% if item.title == 'CV' %} class="cv-link" aria-label="CV (PDF)"{% endif %}>{{ item.title }}{% if item.title == 'CV' %}{% include icon.html name='external' %}{% endif %}</a>
+    {%- endfor %}
+    </nav>
+  </div></header>
+  <main id="main-content" class="wrap">{{ content }}</main>
+  <footer class="wrap"><a class="footer-name" href="{{ '/' | relative_url }}">Alp Karaagac</a><div><a href="mailto:{{ site.email }}">Email</a><a href="{{ site.author.github }}">GitHub</a><a href="{{ site.author.linkedin }}">LinkedIn</a></div></footer>
+</body>
+</html>

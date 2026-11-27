@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Making Computational Models of Human Motivation Observable · Alp Karaagac</title>
+  <meta name="description" content="Connecting a Python model, a Unity environment and a React interface so decisions can be inspected alongside internal state.">
+  <link rel="canonical" href="https://alpkaraagac.github.io/articles/motivation-simulation/">
+  <meta property="og:title" content="Making Computational Models of Human Motivation Observable">
+  <meta property="og:description" content="Connecting a Python model, a Unity environment and a React interface so decisions can be inspected alongside internal state.">
+  <meta property="og:url" content="https://alpkaraagac.github.io/articles/motivation-simulation/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/portfolio.css">
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a href="/" class="brand"><span class="monogram" aria-hidden="true">ak<span>.</span></span>Alp Karaagac</a>
+    <nav aria-label="Main navigation">
+      <a href="/research/">Research</a>
+      <a href="/projects/">Projects</a>
+      <a href="/about/">About</a>
+      <a href="/assets/files/Alp-Karaagac-Resume.pdf" class="cv-link" aria-label="CV (PDF)">CV<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a>
+    </nav>
+  </div></header>
+  <main id="main-content" class="wrap">
+
+<div class="article-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span>/</span><a href="/projects/#motivation">Computational Motivation</a></nav>
+  <p class="eyebrow"><span class="status-dot motivation"></span>Simulation platform</p>
+  <h1>Making Computational Models of Human Motivation Observable</h1><p class="article-topics">Computational psychology · Unity · FastAPI</p>
+</div>
+<div class="article-grid">
+  <article class="prose"><p>A mathematical model can describe how a variable changes over time. To understand the consequences, I want to see what an agent does when that variable changes. Does it keep returning to a familiar reward, or does a novel part of the environment draw it away?</p>
+
+<p>I have been developing an experimental platform for connecting computational decision-making models to controlled virtual environments.</p>
+
+<h2 id="following-an-experiment">Following an experiment</h2>
+
+<figure class="flow-figure"><ol><li><strong>React interface</strong><span>Configure and inspect</span></li><li><strong>Python / FastAPI</strong><span>Run the decision model</span></li><li><strong>Unity scene</strong><span>Execute actions</span></li></ol><figcaption>Actions alter the environment. New observations feed the next model decision, while the interface exposes the experiment state.</figcaption></figure>
+
+<p>Models enter through a standardized interface and can be evaluated across scenarios such as mazes and operant conditioning environments. During a run I can inspect an agent’s observable behaviour and the evolution of the variables used to choose its actions.</p>
+
+<p>One application is a computational model of motivation involving arousal, novelty, habituation, learned value and internal needs. An action sequence on its own can conceal several plausible explanations. Observing the state alongside it lets me trace which part of the model changed before a different action was chosen.</p>
+
+<p>My longer-term aim is to compare psychological models in controlled experiments. The same environment and observation interface can make differences in their decision rules easier to examine and communicate.</p>
+</article>
+  <aside>
+    <h2>Project</h2><p class="aside-project">Computational Motivation</p><p>Observing how a model's internal needs and learned values shape its decisions in a virtual environment.</p>
+    
+    <h2>Resources</h2><ul class="resources"><li><a href="https://github.com/AlpKaraagac/MotivationalModel-Unity">Simulation platform <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a></li></ul>
+
+  </aside>
+</div>
+</main>
+  <footer class="wrap"><a class="footer-name" href="/">Alp Karaagac</a><div><a href="mailto:alp.karaagac@tum.de">Email</a><a href="https://github.com/AlpKaraagac">GitHub</a><a href="https://www.linkedin.com/in/alp-karaagac-aaa383236">LinkedIn</a></div></footer>
+</body>
+</html>

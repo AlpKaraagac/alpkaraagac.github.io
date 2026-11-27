@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>What Does a Football Player Actually See? · Alp Karaagac</title>
+  <meta name="description" content="Using skeletal tracking to estimate what a player could see and what they might remember.">
+  <link rel="canonical" href="https://alpkaraagac.github.io/articles/football-perception/">
+  <meta property="og:title" content="What Does a Football Player Actually See?">
+  <meta property="og:description" content="Using skeletal tracking to estimate what a player could see and what they might remember.">
+  <meta property="og:url" content="https://alpkaraagac.github.io/articles/football-perception/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/css/portfolio.css">
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <header class="mast"><div class="wrap mast-inner">
+    <a href="/" class="brand"><span class="monogram" aria-hidden="true">ak<span>.</span></span>Alp Karaagac</a>
+    <nav aria-label="Main navigation">
+      <a href="/research/">Research</a>
+      <a href="/projects/">Projects</a>
+      <a href="/about/">About</a>
+      <a href="/assets/files/Alp-Karaagac-Resume.pdf" class="cv-link" aria-label="CV (PDF)">CV<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a>
+    </nav>
+  </div></header>
+  <main id="main-content" class="wrap">
+
+<div class="article-head">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span>/</span><a href="/projects/#xsa">xSA · Football Perception</a></nav>
+  <p class="eyebrow"><span class="status-dot xsa"></span>Applied ML</p>
+  <h1>What Does a Football Player Actually See?</h1><p class="article-topics">Computer vision · State estimation · Sports analytics</p>
+</div>
+<div class="article-grid">
+  <article class="prose"><p>An analyst watching a match from above can spot an unmarked teammate behind the ball carrier. The player deciding where to pass has a different view. At the 2026 TUM/DFL Football Analytics Hackathon, my team developed Expected Situational Awareness (xSA) to estimate the information available to each player.</p>
+
+<h2 id="from-a-head-turn-to-a-belief">From a head turn to a belief</h2>
+
+<p>We used three-dimensional skeletal tracking to estimate head orientation from the ears and nose. For each surrounding player, we considered the viewing angle, distance and possible occlusion by another player. This gives an estimate of who could be visible at a given moment.</p>
+
+<p>A teammate doesn’t disappear from memory the instant the passer looks away. We used a Kalman filter to maintain a belief about that teammate’s position. When the teammate is in view, the model updates its estimate. Out of view, it predicts movement from the previous state, with growing uncertainty.</p>
+
+<figure class="article-figure"><a href="https://alpkaraagac.github.io/football-perception/#demo"><img src="/assets/images/portfolio/xsa-viewer.webp" alt="Synthetic match in the xSA viewer with the selected player's field of view and belief markers" width="1260" height="840" /></a><figcaption>A frame from our public interactive demo. Select a player to explore their view of the synthetic match.</figcaption></figure>
+
+<p>We also developed an interactive three-dimensional match viewer so analysts could inspect tracking and perception estimates from a player-specific perspective. Our team placed second at the hackathon, and we subsequently presented the project at SportsInnovation 2026.</p>
+
+<p><a href="https://alpkaraagac.github.io/football-perception/#demo">Explore the interactive demonstration</a></p>
+</article>
+  <aside>
+    <h2>Project</h2><p class="aside-project">xSA · Football Perception</p><p>Reconstructing the pitch from a player's perspective using skeletal tracking and Kalman filtering.</p>
+    <h2>Collaboration</h2><p>Hackathon team — Alp Karaagac, Cihan Kezer, Deniz Onat Erdogan, Maksim Sigov, Sarp Sahinalp and Viacheslav Epifanov.</p>
+    <h2>Resources</h2><ul class="resources"><li><a href="https://alpkaraagac.github.io/football-perception/#demo">Interactive demonstration <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a></li><li><a href="https://github.com/AlpKaraagac/football-perception">Hackathon repository <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a></li><li><a href="https://github.com/AlpKaraagac/football-perception-validation">Validation repository <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M7 6h11v11"/></svg>
+</a></li></ul>
+
+    <h2>In this project</h2><ul class="resources"><li><a href="/articles/awareness-and-passing/">Can Player Awareness Help Explain Passing Success? <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+</a></li></ul>
+  </aside>
+</div>
+</main>
+  <footer class="wrap"><a class="footer-name" href="/">Alp Karaagac</a><div><a href="mailto:alp.karaagac@tum.de">Email</a><a href="https://github.com/AlpKaraagac">GitHub</a><a href="https://www.linkedin.com/in/alp-karaagac-aaa383236">LinkedIn</a></div></footer>
+</body>
+</html>

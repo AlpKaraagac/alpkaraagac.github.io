@@ -1,0 +1,10 @@
+---
+layout: portfolio
+---
+<header class="page-intro"><h1>{{ page.title }}</h1><p>{{ page.summary }}</p></header>
+<div class="directory">{% for project in site.data.projects %}{% if project.section == page.title %}
+  <section class="directory-item" id="{{ project.id }}">
+    <div><p class="meta"><span class="status-dot {{ project.id }}"></span>{{ project.status }}</p><h2>{{ project.name }}</h2><p>{{ project.summary }}</p></div>
+    <ul class="directory-links">{% assign articles = site.articles | where: 'project', project.id | sort: 'order' %}{% for article in articles %}<li><a href="{{ article.url | relative_url }}">{{ article.title }} {% include icon.html name='arrow' %}</a></li>{% endfor %}</ul>
+  </section>
+{% endif %}{% endfor %}</div>

@@ -1,85 +1,44 @@
- title                 : Alp Karaagac
- email                 : alp.karaagac@tum.de
- description: >- 
-   Personal blog and portfolio - AI, ML, NLP and beyond
- baseurl               : ""
- url                   : http://alpkaraagac.github.io
- github_username       : AlpKaraagac
-    
- remote_theme          : mmistakes/minimal-mistakes
- minimal_mistakes_skin : default
- search                : true
- words_per_minute      : 200
-    
- markdown              : kramdown
- highlighter           : rouge
- permalink             : /:categories/:title/
- paginate              : 5
- paginate_path         : /page:num/
- timezone              : Europe/Berlin
-    
- teaser: /assets/images/default/teaserfallback.png
- logo: /assets/images/default/logo.png
-    
- include:
-   - _pages
-   - _posts
-      
- plugins:
-   - jekyll-feed
-   - jekyll-paginate
-   - jekyll-sitemap
-   - jekyll-gist
-   - jekyll-feed
-   - jemoji
-   - jekyll-include-cache
-    
- author:
-  name      : "Alp Karaagac"
-  avatar    : "/assets/images/default/bio-photo.jpg"
-  bio       : "That's me!"
-  location  : "Munich, Germany"
-  links:
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/AlpKaraagac"
-    - label: "LinkedIn"
-      icon: "fab fa-fw fa-linkedin"
-      url: "https://www.linkedin.com/in/alp-karaagac-aaa383236"
+title: Alp Karaagac
+email: alp.karaagac@tum.de
+description: Research and engineering at the intersection of human behaviour, LLM personalization and AI evaluation.
+url: https://alpkaraagac.github.io
+baseurl: ""
+github_username: AlpKaraagac
+remote_theme: mmistakes/minimal-mistakes
+markdown: kramdown
+highlighter: rouge
+permalink: /:categories/:title/
+timezone: Europe/Berlin
+encoding: utf-8
 
-    
- footer:
-  links:
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/AlpKaraagac"
-    - label: "LinkedIn"
-      icon: "fab fa-fw fa-linkedin"
-      url: "https://www.linkedin.com/in/alp-karaagac-aaa383236"
+include: [_pages]
+exclude: [vendor, Gemfile, Gemfile.lock]
 
-    
- encoding             : "utf-8"
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-gist
+  - jemoji
+  - jekyll-include-cache
 
- category_archive:
-   type: liquid
-   path: /categories/
- tag_archive:
-   type: liquid
-   path: /tags/
-    
- defaults:
-   - scope:
-       path: ""
-       type: posts
-     values:
-       layout: single
-       author_profile: true
-       read_time: true
-       related: true
-       show_date: true
-   - scope:
-       path: "_pages"
-       type: pages
-     values:
-       layout: single
-       author_profile: true
+author:
+  name: Alp Karaagac
+  github: https://github.com/AlpKaraagac
+  linkedin: https://www.linkedin.com/in/alp-karaagac-aaa383236
+
+collections:
+  articles:
+    output: true
+    permalink: /articles/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article
+  - scope:
+      path: "_pages"
+      type: pages
+    values:
+      layout: portfolio

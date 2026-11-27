@@ -1,0 +1,114 @@
+- id: thesis
+  name: LLM Personalization
+  section: Research
+  status: Master's thesis
+  topics: LLM evaluation · Human feedback · Statistics
+  summary: Testing what a user's past choices tell us about the next response they will prefer.
+  image: preference-landscape.webp
+  image_alt: Conceptual wireframe landscape of individual preference variation
+  featured: true
+  links:
+    - label: Code, experiments and results
+      url: https://github.com/AlpKaraagac/personalization-thesis-msc
+- id: audit
+  name: Personalization Audit
+  section: Research
+  status: Research in progress
+  topics: Data engineering · Personalization · Evaluation
+  summary: Examining whether conversation logs contain the histories, feedback and outcomes needed to evaluate personalization.
+  image: audit-coverage.webp
+  image_alt: Schematic coverage matrix with gaps in user histories, feedback and outcomes
+  featured: true
+- id: xsa
+  name: xSA · Football Perception
+  section: Projects
+  status: Applied ML
+  topics: Computer vision · State estimation · Sports analytics
+  summary: Reconstructing the pitch from a player's perspective using skeletal tracking and Kalman filtering.
+  image: xsa-viewer.webp
+  image_alt: The interactive xSA viewer showing a selected player's view cone on a simulated pitch
+  featured: true
+  credits: Hackathon team — Alp Karaagac, Cihan Kezer, Deniz Onat Erdogan, Maksim Sigov, Sarp Sahinalp and Viacheslav Epifanov.
+  links:
+    - label: Interactive demonstration
+      url: https://alpkaraagac.github.io/football-perception/#demo
+    - label: Hackathon repository
+      url: https://github.com/AlpKaraagac/football-perception
+    - label: Validation repository
+      url: https://github.com/AlpKaraagac/football-perception-validation
+- id: web-agents
+  name: LLM Web Agents
+  image: agent-loop.webp
+  image_alt: Diagram of the plan, act and check loop
+  section: Projects
+  status: Engineering project
+  topics: Browser automation · Prompt optimization · Benchmarking
+  summary: Planning browser actions, checking their effects and using failed benchmark runs to revise an agent's instructions.
+  featured: true
+  credits: TUM practical-course project. Repository contributions by Alp Karaagac and Ali-Rabeh.
+  links:
+    - label: Implementation and benchmarks
+      url: https://github.com/AlpKaraagac/PraktikumWebAgents
+- id: motivatai
+  name: MotivatAI
+  image: dialogue-state.webp
+  image_alt: Schematic of the arousal, power and attachment dimensions in MotivatAI
+  section: Projects
+  status: Experimental prototype
+  topics: Conversational AI · Computational psychology · Memory
+  summary: A dialogue model that makes its choice of conversational strategy available for inspection.
+  featured: true
+  links:
+    - label: Prototype repository
+      url: https://github.com/AlpKaraagac/demo-chatbot-motivatai
+- id: research-graph
+  name: Research Graph
+  image: research-graph.webp
+  image_alt: Example research project open in the Research Graph application
+  section: Projects
+  status: Browser application
+  topics: Research tooling · Software engineering · Data visualization
+  summary: A local-first workspace for connecting questions, experimental designs, findings and sources.
+  featured: true
+  links:
+    - label: Try the application
+      url: https://alpkaraagac.github.io/ResearchGraphApp/
+    - label: GitHub repository
+      url: https://github.com/AlpKaraagac/ResearchGraphApp
+- id: motivation
+  name: Computational Motivation
+  section: Projects
+  status: Simulation platform
+  topics: Computational psychology · Unity · FastAPI
+  summary: Observing how a model's internal needs and learned values shape its decisions in a virtual environment.
+  links:
+    - label: Simulation platform
+      url: https://github.com/AlpKaraagac/MotivationalModel-Unity
+- id: consent
+  name: Consent Negotiation
+  section: Research
+  status: Interdisciplinary research
+  topics: NLP · Behavioural science · Sequence analysis
+  summary: Studying how people describe boundaries and the behavioural moves that follow them in first-person narratives.
+  credits: With Prof. Dr. Georg Groh (Technical University of Munich) and Dr. Johanna L. Degen (Europa-Universität Flensburg).
+  links:
+    - label: Research code and methodology
+      url: https://github.com/AlpKaraagac/NegotiationConsentAnalysis
+- id: intent
+  name: Intent-Aware Dialogue
+  section: Projects
+  status: Experimental baseline
+  topics: Multi-turn dialogue · User simulation · Preference data
+  summary: Tracking a user's evolving intent through simulated conversations and alternative response choices.
+  links:
+    - label: Experimental framework
+      url: https://github.com/AlpKaraagac/Thesis-MotivationalLLM
+- id: retrieval
+  name: Hybrid Graph RAG
+  section: Projects
+  status: Exploratory study
+  topics: Information retrieval · Knowledge graphs · RAG evaluation
+  summary: Comparing four ways to combine graph structure and semantic similarity on the STaRK benchmark.
+  links:
+    - label: Experimental implementation
+      url: https://github.com/AlpKaraagac/MediumBlog-HybGRAG

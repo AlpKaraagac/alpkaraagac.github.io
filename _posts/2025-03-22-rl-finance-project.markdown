@@ -1,5 +1,5 @@
 ---
-layout: single
+layout: note
 title: "Starting My Reinforcement Learning in Finance Project"
 date: 2025-03-22 09:44:44 +0100
 categories: [projects, RL, finance]
