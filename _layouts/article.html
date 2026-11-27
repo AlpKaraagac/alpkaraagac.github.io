@@ -6,7 +6,8 @@ layout: portfolio
 <div class="article-head">
   <nav class="crumb" aria-label="Breadcrumb"><a href="{{ section_url | relative_url }}">{{ project.section }}</a><span>/</span><a href="{{ section_url | append: '#' | append: project.id | relative_url }}">{{ project.name }}</a></nav>
   <p class="eyebrow"><span class="status-dot {{ project.id }}"></span>{{ project.status }}</p>
-  <h1>{{ page.title | escape }}</h1><p class="article-topics">{{ project.topics }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="article-topics">By <a rel="author" href="{{ '/about/' | relative_url }}">{{ site.author.name }}</a> · {{ project.topics }}</p>
 </div>
 <div class="article-grid">
   <article class="prose">{{ content }}</article>

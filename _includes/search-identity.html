@@ -1,0 +1,33 @@
+{%- if page.url == '/' or page.url == '/about/' or page.collection == 'articles' -%}
+{%- assign profile_url = '/about/' | absolute_url -%}
+{%- capture person -%}
+{
+  "@type": "Person",
+  "@id": {{ profile_url | append: '#person' | jsonify }},
+  "name": {{ site.author.name | jsonify }},
+  "alternateName": {{ site.author.alternate_name | jsonify }},
+  "url": {{ profile_url | jsonify }},
+  "sameAs": [{{ site.author.github | jsonify }}, {{ site.author.linkedin | jsonify }}]
+}
+{%- endcapture -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "url": {{ page.url | absolute_url | jsonify }},
+  {% if page.url == '/' -%}
+  "@type": "WebSite",
+  "name": {{ site.title | jsonify }},
+  "publisher": {{ person }}
+  {% elsif page.url == '/about/' -%}
+  "@type": "ProfilePage",
+  "name": {{ 'About ' | append: site.author.name | jsonify }},
+  "mainEntity": {{ person }}
+  {% else -%}
+  "@type": "Article",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.summary | jsonify }},
+  "author": {{ person }}
+  {% endif -%}
+}
+</script>
+{%- endif -%}

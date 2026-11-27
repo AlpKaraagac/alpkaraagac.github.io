@@ -7,9 +7,9 @@ summary: Alp Karaagac studies informatics at the Technical University of Munich 
 <div class="about-grid">
 <div class="about-copy" markdown="1">
 
-# About me
+# About {{ site.author.name }}
 
-I'm Alp Karaagac, a master's student in Informatics at the Technical University of Munich, where I also completed my bachelor's degree. I study how to represent what people want and how to tell whether an AI system has learned anything useful about them.
+I'm {{ site.author.alternate_name }}, a master's student in Informatics at the Technical University of Munich, where I also completed my bachelor's degree. I study how to represent what people want and how to tell whether an AI system has learned anything useful about them.
 
 In my [master's thesis]({{ '/articles/personalizing-llms/' | relative_url }}), I use human-feedback datasets to test whether people's earlier choices help predict their later preferences. That work led me to [dataset auditing]({{ '/articles/personalization-data/' | relative_url }}). Which questions can we answer with the interactions we already record, and where would collecting different feedback help?
 
